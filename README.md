@@ -8,8 +8,7 @@
 
 pip install numpy #install numpy
 
-### installation of terminal 
-
-pip install matplotlib # Install matplotlib
+pip install matplotlib #Install matplotlib
 
 ## Instractions for Use
+
