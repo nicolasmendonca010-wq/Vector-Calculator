@@ -1,0 +1,68 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 1. Definition of vectors 
+v1 = np.array([1, 2])
+v2 = np.array([0, 1])
+
+
+# 2. Mathmatical operations 
+sum = v1 + v2                  # [1, 3]
+subtraction = v1 - v2             # [1, 1]
+dot_product = np.dot(v1, v2) # 1*0 + 2*1 = 2
+
+# Cálculo da projeção de v1 sobre v2 (representação geométrica do produto escalar)
+proj_v1_em_v2 = (dot_product / np.dot(v2, v2)) * v2 # [0, 2]
+
+# 3. Configuration of a figure with 3 subplots
+fig, axs = plt.subplots(1, 3, figsize=(15, 5))
+
+def axes_configure(ax, tittle):
+    ax.set_xlim(-1, 3)
+    ax.set_ylim(-1, 4)
+    ax.axhline(0, color='black', linewidth=0.8)
+    ax.axvline(0, color='black', linewidth=0.8)
+    ax.grid(True, linestyle='--', alpha=0.6)
+    ax.set_aspect('equal')
+    ax.set_title(title, fontsize=12, fontweight='bold')
+
+# --- GRAPHIC 1: SUM (Parallelogram Rule / Tip of the Tail) ---
+axes_configure(axs[0], f'Sum: v1 + v2 = {sum}')
+# Source Vector (0,0)
+axs[0].quiver(0, 0, v1[0], v1[1], angles='xy', scale_units='xy', scale=1, color='blue', label='v1 [1, 2]')
+axs[0].quiver(0, 0, v2[0], v2[1], angles='xy', scale_units='xy', scale=1, color='green', label='v2 [0, 1]')
+
+# Displacement from V2 to the tip of v1 (tip-to-tail view)
+axs[0].quiver(v1[0], v1[1], v2[0], v2[1], angles='xy', scale_units='xy', scale=1, color='green', alpha=0.4, linestyle='dashed')
+
+# Resultant vector
+axs[0].quiver(0, 0, soma[0], soma[1], angles='xy', scale_units='xy', scale=1, color='red', label='Soma [1, 3]')
+axs[0].legend()
+
+# --- GRAPHIC 2: SUBTRACTION (v1 - v2) ---
+axes_configure(axs[1], f'Subtraction: v1 - v2 = {subtraction}')
+
+axs[1].quiver(0, 0, v1[0], v1[1], angles='xy', scale_units='xy', scale=1, color='blue', label='v1 [1, 2]')
+axs[1].quiver(0, 0, v2[0], v2[1], angles='xy', scale_units='xy', scale=1, color='green', label='v2 [0, 1]')
+
+# O vetor (v1 - v2) liga a ponta de v2 até a ponta de v1
+axs[1].quiver(v2[0], v2[1], subtraction [0], subtraction [1], angles='xy', scale_units='xy', scale=1, color='purple', alpha=0.5, label='Deslocamento')
+
+# Vetor resultante na origem
+axs[1].quiver(0, 0, subtraction[0], subtraction[1], angles='xy', scale_units='xy', scale=1, color='purple', label='v1 - v2 [1, 1]')
+axs[1].legend()
+
+# --- GRAPHIC 3: DOT PRODUCT AND PROJECTIOM ---
+axes_configure(axs[2], f'Produto Escalar: v1 · v2 = {dot_product}')
+axs[2].quiver(0, 0, v1[0], v1[1], angles='xy', scale_units='xy', scale=1, color='blue', label='v1 [1, 2]')
+axs[2].quiver(0, 0, v2[0], v2[1], angles='xy', scale_units='xy', scale=1, color='green', label='v2 [0, 1]', zorder=3)
+
+# Projection de v1 sobre o eixo de v2
+axs[2].quiver(0, 0, proj_v1_em_v2[0], proj_v1_em_v2[1], angles='xy', scale_units='xy', scale=1, color='orange', alpha=0.7, label=f'Projection (comp = {dot_product})')
+
+# Linha tracejada mostrando a projeção ortogonal
+axs[2].plot([v1[0], proj_v1_em_v2[0]], [v1[1], proj_v1_em_v2[1]], 'k--', alpha=0.5)
+axs[2].legend()
+
+plt.tight_layout()
+plt.show()
