@@ -1,0 +1,23 @@
+def vadd(vector1, vector2):
+    # Vector Addiction
+    return [v1 + v2 for v1, v2 in zip(vector1, vector2)]
+
+def vsub(vector1, vector2):
+    # Vector Subtraction
+    return [v1 - v2 for v1, v2 in zip(vector1, vector2)]
+
+def vdot(vector1, vector2)
+    # Vector Dot Product
+    return [v1 * v2 for v1, v2 in zip(vector1, vector2)]
+
+# Example
+vector1 = [1, 2]
+vector2 = [0, 1]
+
+result_sum = vadd(vector1, vector2)
+result_sub = vsub(vetor1, vetor2)
+result_dot = vdot(vector1, vector2)
+
+print(f'Sum: {result_sum}')
+print(f'Subtraction: {result_sub}')
+print(f'Dot Product: {result_dot}')
