@@ -45,10 +45,10 @@ axes_configure(axs[1], f'Subtraction: v1 - v2 = {subtraction}')
 axs[1].quiver(0, 0, v1[0], v1[1], angles='xy', scale_units='xy', scale=1, color='blue', label='v1 [1, 2]')
 axs[1].quiver(0, 0, v2[0], v2[1], angles='xy', scale_units='xy', scale=1, color='green', label='v2 [0, 1]')
 
-# O vetor (v1 - v2) liga a ponta de v2 até a ponta de v1
-axs[1].quiver(v2[0], v2[1], subtraction [0], subtraction [1], angles='xy', scale_units='xy', scale=1, color='purple', alpha=0.5, label='Deslocamento')
+# The vector (v1 - v2) connects the tipo of v2 to the of tip v1
+axs[1].quiver(v2[0], v2[1], subtraction [0], subtraction [1], angles='xy', scale_units='xy', scale=1, color='purple', alpha=0.5, label='Displacement')
 
-# Vetor resultante na origem
+# Resultant vector at the origin
 axs[1].quiver(0, 0, subtraction[0], subtraction[1], angles='xy', scale_units='xy', scale=1, color='purple', label='v1 - v2 [1, 1]')
 axs[1].legend()
 
