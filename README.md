@@ -5,7 +5,7 @@
    Vector calculus and the visualization of its vector imagens. The numpy and matplotlib libraries were installed for creating graphs.This tool is used for a better understanding of vectors through the use of numbers.
 
 ## Installation Instractions
- install numpy
+Install numpy
  
 <img width="155" height="20" alt="Captura de tela 2026-12-18 202542" src="https://github.com/user-attachments/assets/3d78c49b-96e5-4e0c-af8d-eb122a2f647c" />
 
