@@ -18,3 +18,7 @@ Install matplotlib
 
 ## Instractions for Use
 
+1. Define the values for vectors v1 and v2
+
+2. make the necessary modifications to generate the plot.
+
