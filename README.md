@@ -20,5 +20,7 @@ Install matplotlib
 
 1. Define the values for vectors v1 and v2
 
+   <img width="173" height="81" alt="Captura de tela 2026-12-19 113041" src="https://github.com/user-attachments/assets/093aa8fd-a4e8-4a32-848a-486ed2c5c160" />
+
 2. make the necessary modifications to generate the plot.
 
